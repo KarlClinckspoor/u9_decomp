@@ -53,6 +53,32 @@ inline char busy_498780(Nd_498780 *me, Nd_498780 *n) {
     }
     return 0;
 }
+#ifdef U9_JP
+// The Japanese version clears the name label under the mouse while a window is busy or an item is dragged.
+struct HudV_JP { virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); };
+inline void clearlabel_498780(WorldGump *w) {
+    Sl_498780 *p = (Sl_498780 *)&w->m104;
+    p->Release(p->v);
+    p->v = 0;
+    w->f10c = 0;
+    w->f110 = 0;
+    if (w->f114) { ((HudV_JP *)w->f114)->v4C(); w->f114 = 0; }
+    w->f118 = 0;
+}
+inline void labelsoff_498780(WorldGump *w) { w->f119 = 0; clearlabel_498780(w); }
+struct Kids_JP { int m0; Nd_498780 *head; char Next(Nd_498780 *&c) { if (c == 0) c = head; else c = c->next; return c != 0; } };
+inline char childbusy_498780(Nd_498780 *me, Nd_498780 *n) {
+    Nd_498780 *c = 0;
+    if (!n) return 0;
+    if (n->flag) return 1;
+    while (((Kids_JP *)((char *)n + 0x18))->Next(c)) if (me->HasActiveChild(c)) return 1;
+    return 0;
+}
+inline char isbusy_498780(WorldGump *w, Sl_498780 &item) {
+    if (item.live()) return 1;
+    return childbusy_498780((Nd_498780 *)w, (Nd_498780 *)w);
+}
+#endif
 // 498770 not named: Returns 0.
 int WorldGump::vf00C(int) { return 0; }
 // 498700 WorldGump::Draw: Draws the window through the next slot.
@@ -90,6 +116,9 @@ int WorldGump::OnMouse(Msg_00745B18 *m) {
             fe0 = m->f08;
         }
         if (!(m70.f10 && R[m70.f10].id) && f119) UpdateNameLabel(m);
+#ifdef U9_JP
+        if (isbusy_498780(this, *(Sl_498780 *)&m70.f10)) clearlabel_498780(this);
+#endif
         if (ISCAM1) {
             Pt_498780 p;
             if (g_f8dc_498780) {
@@ -132,9 +161,15 @@ int WorldGump::OnMouse(Msg_00745B18 *m) {
                 AV->fbc->AddYaw(g_730c_498780 * -50.0f);
                 if (AV->fbc->f140 < 0.0f) AV->fbc->AddYaw(6.28318548f);
                 g_d3b8_498780 = 0x27d;
+#ifdef U9_JP
+                m->f04 = 0x27d;
+                p.x = g_d3b8_498780;
+                moved = 1;
+#else
                 moved = 1;
                 m->f04 = 0x27d;
                 p.x = g_d3b8_498780;
+#endif
             }
             if (m->f08 == 0) {
                 AV->fbc->AddPitch(g_730c_498780 * 50.0f);
@@ -259,8 +294,16 @@ int WorldGump::OnMouse(Msg_00745B18 *m) {
                                     toggle_498780(this);
                                 }
                                 if (ISCAM1 && ME4.live() && AV->fc0->f2c == 0) {
+#ifdef U9_JP
+                                    if (((M70_498780 *)&m70)->Start_44E3A0(ME4, m)) {
+                                        labelsoff_498780(this);
+                                        if (AV->ffc.live())
+                                            g_scr_498780->Trigger_RunScript(R[AV->ffc.v].id, 0, 0);
+                                    }
+#else
                                     if (((M70_498780 *)&m70)->Start_44E3A0(ME4, m) && AV->ffc.live())
                                         g_scr_498780->Trigger_RunScript(R[AV->ffc.v].id, 0, 0);
+#endif
                                 } else
                                     f11a = 0;
                             }
@@ -281,7 +324,14 @@ int WorldGump::OnMouse(Msg_00745B18 *m) {
                 }
             }
         } else if (LV) {
+#ifdef U9_JP
+            if (((M70_498780 *)&m70)->Move_44EB80(m)) {
+                ME4.clear();
+                labelsoff_498780(this);
+            }
+#else
             if (((M70_498780 *)&m70)->Move_44EB80(m)) ME4.clear();
+#endif
         }
         AV->fd4->OnMouseMove(AV->fb4, AV->f04, m->f04, m->f08);
         ((Wn_498780 *)this)->f49a0b0(m);

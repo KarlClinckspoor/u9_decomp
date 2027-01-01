@@ -32,6 +32,9 @@ Ent_O16a *__fastcall Effect_SpawnPointToPoint(int type, int dur, V3_O16a p1, V3_
     Slot_O16a s1, s2;
     return Effect_Build(type, dur, s1, p1, s2, p2, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15);
 }
+#ifdef U9_JP  // symbol-number padding
+typedef int zjp0,zjp1,zjp2,zjp3;
+#endif
 // 60CBE0 Effect_Build: Builds and starts the particle effect of a general effect id (1-47, 1001-1010, 6001) with variants and 12 number parameters; returns the effect object or null.
 Ent_O16a *__fastcall Effect_Build(int type, int dur, Slot_O16a s1, V3_O16a p1, Slot_O16a s2, V3_O16a p2,
     float p4, float p5, float p6, float p7, float p8, float p9, float p10, float p11, float p12, float p13, float p14, float p15)

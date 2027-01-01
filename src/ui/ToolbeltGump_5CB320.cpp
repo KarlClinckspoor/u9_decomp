@@ -1,3 +1,6 @@
+#ifdef U9_JP   // symbol-number padding
+typedef int zjp0,zjp1;
+#endif
 #include "ui/ToolbeltGump_753590.h"
 extern "C" unsigned long (__stdcall *g_GetTickCount)(void);
 // 5CB7E0 ToolbeltGump::IsTransparentAt: Returns 1 while the belt is hidden, else the base test.

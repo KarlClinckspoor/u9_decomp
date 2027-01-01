@@ -27,7 +27,11 @@ int Gump::HandleEvent(Msg_007532C8 *m, int a) {
             return 0;
         }
         while (Ok5C4(p = p == 0 ? m_18.b : p->m_08)) {
+#ifdef U9_JP          // the number of the line in the source
+            p->CheckValid(g_Src_007A1674, 0x376);
+#else
             p->CheckValid(g_Src_007A1674, 0x375);
+#endif
             if (!p->v3C(m, 1)) continue;
                 RaiseChild(p);
                 m->x += m_2c;

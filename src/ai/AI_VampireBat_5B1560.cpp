@@ -1,3 +1,8 @@
+#ifdef U9_JP
+#define MB_PAGE 1       /* CP_OEMCP: the Japanese version converts from the code page of the console */
+#else
+#define MB_PAGE 0       /* CP_ACP */
+#endif
 #include "ai/AI_VampireBat_5B1560.h"
 // ---- 5B1560
 // 5B1560 PlayerControl::SetYaw: Turns the view to an angle; at the helm the ship gets the order to steer there instead.
@@ -34,7 +39,7 @@ void __fastcall DialogTemplate_AddText(Wbuf_5B22E0 *w, const char *s)
 {
     int n = g_lstrlenA_5B22E0(s);
     unsigned short *d = w->p;
-    int k = g_MBTWC_5B22E0(0, 0, s, n, d, n);
+    int k = g_MBTWC_5B22E0(MB_PAGE, 0, s, n, d, n);
     d[k] = 0;
     w->p = (unsigned short *)((char *)w->p + k * 2 + 2);
 }
@@ -56,12 +61,12 @@ void __fastcall DialogTemplate_AddControl(Wbuf_5B22E0 *w, unsigned style, short 
     w->p = (unsigned short *)((char *)p + 0x12);
     int n = lstrlenA(t1);
     unsigned short *d = w->p;
-    int k = MultiByteToWideChar(0, 0, t1, n, d, n);
+    int k = MultiByteToWideChar(MB_PAGE, 0, t1, n, d, n);
     d[k] = 0;
     w->p = (unsigned short *)((char *)w->p + k * 2 + 2);
     n = lstrlenA(t2);
     d = w->p;
-    k = MultiByteToWideChar(0, 0, t2, n, d, n);
+    k = MultiByteToWideChar(MB_PAGE, 0, t2, n, d, n);
     d[k] = 0;
     w->p = (unsigned short *)((char *)w->p + k * 2 + 4);
 }

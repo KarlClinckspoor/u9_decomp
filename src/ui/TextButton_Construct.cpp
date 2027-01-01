@@ -15,6 +15,9 @@ struct Rect_TB : Rect4 {
     int Width() const { return x1 - x0; }
     int Height() const { return y1 - y0; }
 };
+#ifdef U9_JP  // symbol-number padding
+typedef int zjp0,zjp1,zjp2,zjp3;
+#endif
 // 5D3AD0 TextButton::TextButton: Constructor: button with a centered text.
 TextButton::TextButton(T3_00753E20 t, int a, int b, int c, char c1, char c2, const char *s, int x)
     : PictureButton(t, a, b, c, c1, c2), m(0)

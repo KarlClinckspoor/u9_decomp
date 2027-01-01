@@ -133,6 +133,9 @@ typedef int zp0; typedef int zp1; typedef int zp2; typedef int zp3;
 typedef int zp4; typedef int zp5; typedef int zp6; typedef int zp7; typedef int zp8;
 #endif
 // 5C9560 ContainerGump::FindFreeCell: Returns the first empty grid cell or null.
+#ifdef U9_JP   // symbol-number padding
+typedef int zjp0,zjp1,zjp2;
+#endif
 Cell_5C98E0 *ContainerGump::FindFreeCell() {
     int n = f9c * f98;
     for (int i = 0; i < n; i++)

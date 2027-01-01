@@ -5,6 +5,26 @@
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
 #pragma intrinsic(strcpy, strcat)
+#ifdef U9_JP
+// 654D80 Usecode_UseClock: Use handler of the clock: the Japanese version says hour and minute with the part of the day.
+void Use_D4e::Usecode_UseClock()
+{
+    unsigned h = g_Clock_D4e->t / 540000;
+    unsigned m = g_Clock_D4e->t / 9000 % 60;
+    switch (h) {            // Shift-JIS as numbers: "(part of the day), %d hours %d minutes"
+    case 0: case 1: case 2: case 3: case 4: sprintf(m1c, "\226\351\222\206\202\314%d\216\236%d\225\252\202\305\202\267", h, m); break;   // midnight hours
+    case 5: case 6: sprintf(m1c, "\226\276\202\257\225\373\202\314%d\216\236%d\225\252\202\305\202\267", h, m); break;   // dawn
+    case 7: case 8: case 9: sprintf(m1c, "\222\251\202\314%d\216\236%d\225\252\202\305\202\267", h, m); break;   // morning
+    case 10: case 11: case 12: sprintf(m1c, "\222\213\202\314%d\216\236%d\225\252\202\305\202\267", h, m); break;   // midday
+    case 13: sprintf(m1c, "\222\213\202\314%d\216\236%d\225\252\202\305\202\267", h - 12, m); break;   // midday
+    case 14: case 15: case 16: sprintf(m1c, "\214\337\214\343\202\314%d\216\236%d\225\252\202\305\202\267", h - 12, m); break;   // afternoon
+    case 17: case 18: sprintf(m1c, "\227[\225\373\202\314%d\216\236%d\225\252\202\305\202\267", h - 12, m); break;   // early evening
+    case 19: case 20: case 21: case 22: sprintf(m1c, "\226\351\202\314%d\216\236%d\225\252\202\305\202\267", h - 12, m); break;   // night
+    case 23: sprintf(m1c, "\226\351\222\206\202\314%d\216\236%d\225\252\202\305\202\267", h - 12, m); break;   // midnight hours
+    }
+    Subtitle_ShowReplacing(g_Recs_D4e[s0.v].id, "clock", m1c, 2, 1);
+}
+#else
 // 654D80 Usecode_UseClock: Use handler of the clock: shows the time in words, or as numbers in other languages than English.
 void Use_D4e::Usecode_UseClock()
 {
@@ -64,3 +84,4 @@ void Use_D4e::Usecode_UseClock()
         Subtitle_ShowReplacing(g_Recs_D4e[s0.v].id, "clock", m1c, 2, 1);
     }
 }
+#endif

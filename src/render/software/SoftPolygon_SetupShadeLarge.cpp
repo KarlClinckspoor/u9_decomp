@@ -123,6 +123,9 @@ P1_(y4_)
 P1_(y5_)
 #endif
 #endif
+#ifdef U9_JP   // symbol-number padding
+typedef int zjp0,zjp1,zjp2,zjp3,zjp4,zjp5,zjp6,zjp7,zjp8,zjp9,zjp10,zjp11,zjp12,zjp13,zjp14,zjp15,zjp16,zjp17,zjp18,zjp19,zjp20,zjp21,zjp22,zjp23,zjp24,zjp25,zjp26,zjp27,zjp28,zjp29,zjp30,zjp31,zjp32,zjp33,zjp34,zjp35,zjp36,zjp37,zjp38,zjp39,zjp40,zjp41,zjp42,zjp43,zjp44,zjp45,zjp46,zjp47,zjp48,zjp49,zjp50,zjp51,zjp52,zjp53,zjp54,zjp55;
+#endif
 void E_5A3980::SetupShadeLarge(float *p, V6_5A3980 *v2, V6_5A3980 *v3, V6_5A3980 *v4) {
     Gs_5A3E00 v;
     int unused;

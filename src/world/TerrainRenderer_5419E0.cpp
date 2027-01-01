@@ -46,6 +46,9 @@ static inline bool nx_5419E0(int k, Cell_5419E0 *&c)
     else c = c->next;
     return c != 0;
 }
+#ifdef U9_JP  // symbol-number padding
+typedef int zjp0,zjp1,zjp2,zjp3,zjp4,zjp5,zjp6,zjp7,zjp8,zjp9,zjp10,zjp11,zjp12,zjp13,zjp14,zjp15,zjp16,zjp17,zjp18,zjp19,zjp20,zjp21,zjp22,zjp23,zjp24,zjp25,zjp26,zjp27,zjp28,zjp29,zjp30,zjp31,zjp32,zjp33,zjp34,zjp35,zjp36,zjp37,zjp38,zjp39;
+#endif
 // 541E60 TerrainRenderer::DrawTerrain: Draws the ground of all visible chunks cell by cell with rotated textures and the animated water surface. No caller found, replaced by Terrain_BuildMesh.
 void Anon_5419E0::DrawTerrain(int, unsigned flags)
 {

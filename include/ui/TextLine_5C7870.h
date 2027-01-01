@@ -29,7 +29,11 @@ extern Font_5C7870 *g_fnt_5C7870;            // 0x1325A60
 extern int g_nfnt_5C7870;                    // 0x1325A64
 inline Font_5C7870 &fnt__(int k) { return k < g_nfnt_5C7870 ? g_fnt_5C7870[k] : g_fnt_5C7870[0]; }
 inline Font_5C7870 *fnt_5C7870(int k) { return &fnt__(k); }
+#ifdef U9_JP
+struct Rect_5C7870 { int x0, y0, x1, y1; };
+#else
 struct Rect_5C7870 { int x0; volatile int y0; int x1, y1; };
+#endif
 struct State_5C7870 {                       // 40-byte scan state
     unsigned char *p;
     int x, y, font;

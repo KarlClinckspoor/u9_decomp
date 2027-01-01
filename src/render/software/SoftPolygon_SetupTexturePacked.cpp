@@ -16,6 +16,9 @@ extern float g_afc3a0_5A3980;
 typedef int spa00;
 typedef int spa01;
 typedef int spa02;
+#ifdef U9_JP   // symbol-number padding
+typedef int zjp0,zjp1,zjp2,zjp3,zjp4,zjp5,zjp6,zjp7;
+#endif
 #include "render/software/SoftPolygon_5A3980.h"
 #define P1_(a) typedef int t##a;
 #define P4_(a) P1_(a##0) P1_(a##1) P1_(a##2) P1_(a##3)

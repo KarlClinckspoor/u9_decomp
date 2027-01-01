@@ -2,6 +2,9 @@
 #include "ui/Gump_5C4FB0.h"
 #include "ui/Gump_5C5040.h"
 #include "ui/TextLayout_5C5060.h"
+#ifdef U9_JP
+#include "ui/FontJP.h"
+#endif
 
 // 5C4FB0 Gump::WantsKey: Returns 1 if a key is in the list of wanted keys.
 int Wid_5C4FB0::WantsKey(Ev_5C4FB0 *e) {
@@ -99,15 +102,24 @@ char *Face_5C5A80::DrawGlyph(int a, int b, int c) {
 
 // 5C5FE0 Font::GetAscent: Returns the height of the font above the base line.
 int Face_5C5A80::GetAscent() {
+#ifdef U9_JP
+    return Font_GetAscent(' ');
+#else
     char *p = fd == 0 ? 0 : (char *)fd + fd->g[0x5e].off;
     return ((Gl_5C5FE0 *)p)->f10;
+#endif
 }
 
 // 5C6030 TextPaginator::UndoToEvent: Takes back layout steps until one of the given kind.
 void Lex_5C6030::UndoToEvent(int c) {
     for (;;) {
+#ifdef U9_JP                    // buf and pos have their names the wrong way round: +34 is the list, +2c the index
+        unsigned char *b = (unsigned char *)pos;
+        int v = b[(int)buf];
+#else
         unsigned char *b = (unsigned char *)buf;
         int v = b[pos];
+#endif
         if (v == c) break;
         UndoStep();
     }

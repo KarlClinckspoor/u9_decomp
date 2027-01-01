@@ -4,6 +4,7 @@
 #if U9_VER < 107        // paddings: only the number of symbols counts
 typedef int zq0; typedef int zq1; typedef int zq2; typedef int zq3;
 #endif
+#ifndef U9_JP           // the Japanese one is in TextLayout_jp.cpp
 // 5C5C00 TextLayout::DrawText: Draws a text up to an end pointer and follows line ends, tabs and font changes.
 void Lx_5C62C0::DrawText_5C5C00(const char *s, int end) {
     while (s < (const char *)end) {
@@ -45,6 +46,7 @@ x = g_org_5C5B10->x; y = g_org_5C5B10->y;
         }
     }
 }
+#endif
 
 #include "ui/TextLayout_5C6190.h"
 // 5C6190 Text_LookUpMacro: Replaces a word such as "avatarname", "he" or "lord" by its form for the Avatar; returns NO TRANSLATION if unknown.

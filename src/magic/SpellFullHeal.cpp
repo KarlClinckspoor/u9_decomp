@@ -1,3 +1,6 @@
+#ifdef U9_JP   // symbol-number padding
+typedef int zjp0;
+#endif
 #include "magic/SpellFullHeal.h"
 #if U9_VER < 118   // symbol-number padding
 typedef int zv107_0;

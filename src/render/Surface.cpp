@@ -18,6 +18,10 @@ Surface_754348::Surface_754348() {
 /* ---- all ---- */
 // 5E3880 Surface::PlotPixel: Sets one pixel by calling SetPixel.
 void Surface_754348::PlotPixel(int a, int b, int c) { SetPixel(a, b, c); }
+#ifdef U9_JP
+// jp 5E5A90 Surface::PlotPixelShaded: Sets one pixel with a brightness by calling SetPixelShaded.
+void Surface_754348::PlotPixelShaded(int a, int b, int c, int d) { SetPixelShaded(a, b, c, d); }
+#endif
 #include "render/Surface_754348.h"
 // 5E1650 Surface::GetPixel: Reads one byte at the place of a pixel.
 short Surface_754348::GetPixel(int x, int y) {

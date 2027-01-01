@@ -80,13 +80,17 @@ struct SpellTable_5ECC60 {
     int n;
     void DefineSpell(int, int, int, int, int, int, int, int, int, int, char *, char *);
 };
+#ifdef U9_JP
+inline char *dup_5ECC60(const char *s) { char *r; int l = strlen(s); r = new char[l + 1]; strcpy(r, s); r[l] = 0; return r; }
+#else
 inline char *dup_5ECC60(const char *s) { int l = strlen(s); char *r = new char[l + 1]; strcpy(r, s); r[l] = 0; return r; }
+#endif
 #define LOAD_5ECC60(k, s) { Text_5ECC60 *t = MiscText_Get(k, s); desc = new char[strlen(t->GetText()) + 1]; strcpy(desc, t->GetText()); delete t; }
 // 5ECC60 SpellManager::DefineSpell: Appends one entry to the spell table; takes the display name from misctext.flx (number + 0x65, rituals number + 0x71) and copies the mantra.
 void SpellTable_5ECC60::DefineSpell(int id, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9, int p10, char *name, char *text)
 {
     name = dup_5ECC60(name);
-#if U9_VER >= 118
+#if U9_VER >= 118 && !defined(U9_JP)
     int l; char *desc;
 #else
     char *desc; int l;
@@ -713,8 +717,14 @@ void zpad_A6f(){}
 Node_5F0060 *Owner_5EFFB0::FindSpellNode(int a1, Slot_5EFFB0 a2, SlotI_5EFFB0 a3)
 {
     Node_5F0060 *p = list.First();
+#ifdef U9_JP
+    char got, want;
+    want = 0;
+    got = 0;
+#else
     char want = 0;
     char got = 0;
+#endif
     if (a2.v && g_Recs_5EFFB0[a2.v].id) want = 1;
     if (a3.v && g_Recs_5EFFB0[a3.v].id) want |= 2;
     while (p) {

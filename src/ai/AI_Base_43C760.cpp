@@ -1,3 +1,6 @@
+#ifdef U9_JP   // symbol-number padding
+typedef int zjp0;
+#endif
 #include "ai/AI.h"
 #include "ai/AI_Base_43D700.h"
 

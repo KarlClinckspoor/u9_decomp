@@ -11,8 +11,14 @@ struct S_00742D50 {
     int a, b, c, d;
     S_00742D50(int x) { a = x; b = 0; c = 0; d = 0; }
     ~S_00742D50();
+#ifdef U9_JP
+    void SetPosition(int x, int y) { b = x; c = y; }
+#endif
     void DrawText_5C5C00(const char *, int);
 };
+#ifdef U9_JP          // one fixed font: the width no longer depends on the number of the font
+int __fastcall Font_GetTextWidth(const char *);
+#endif
 struct Font_00742D50 { int GetTextWidth(const char *); char _p[12]; };
 struct Obj615c00 {
     char *p0;

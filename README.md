@@ -1,6 +1,6 @@
 # Ultima IX: Ascension, decompiled
 
-*Ultima IX: Ascension* (Origin Systems, 1999) as C++ source. The original compiler, Microsoft Visual C++ 5, turns it into the same machine code as the game's `u9.exe`, in the versions 1.03, 1.05, 1.07, 1.18 and 1.19f. A modern compiler makes a new build from it, with corrected faults, a menu in the game, mods, and Linux without Wine.
+*Ultima IX: Ascension* (Origin Systems, 1999) as C++ source. The original compiler, Microsoft Visual C++ 5, turns it into the same machine code as the game's `u9.exe`, in the versions 1.03, 1.05, 1.07, 1.18 and 1.19f and in the Japanese one. A modern compiler makes a new build from it, with corrected faults, a menu in the game, mods, and Linux without Wine.
 
 **You need your own copy of the game.** This repository holds no files of the game, no compiler and no finished `u9.exe`.
 
@@ -112,7 +112,7 @@ How the work was done, how the game works and what we learned is in [u9_decomp_d
 Needed: Linux with Wine, Python 3.12 with `capstone` and `unicorn`, Visual C++ 5.0 with Service Pack 3 in `toolchain/`, and the program of version 1.19f as `u9.exe` in this folder. Neither is included.
 
     make build            # version 1.19f: compile, link, compare every function
-    make build V=107      # another version
+    make build V=107      # another version: 103 105 107 118 118jp (Japanese) 119
 
 Every function gives the same bytes, in all versions.
 

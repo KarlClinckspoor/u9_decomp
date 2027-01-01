@@ -20,28 +20,48 @@ void ShopItemRow::vf010()
         g_objG->DrawSprite(t, rc.l, rc.t);
         operator delete((void *)t);
         S_00742E60 s(0xc);
+#ifdef U9_JP
+        s.SetPosition(rc.l + 0x22, rc.t + 0x16);
+#else
         s.b = rc.l + 0x22;
         s.c = rc.t + 0x16;
+#endif
         s.DrawText_5C5C00(f38, -1);
         char buf[12];
         sprintf(buf, g_s0_00742E60, f2c);
+#ifdef U9_JP
+        s.SetPosition(rc.l - Font_GetTextWidth(buf) + 200, rc.t + 0x16);
+#else
         Font_00742E60 *fp = s.a < g_nfonts_00742E60 ? g_fonts_00742E60 + s.a : g_fonts_00742E60;
         s.b = rc.l - fp->GetTextWidth(buf) + 200;
         s.c = rc.t + 0x16;
+#endif
         s.DrawText_5C5C00(buf, -1);
         sprintf(buf, g_s1_00742E60, f30);
+#ifdef U9_JP
+        s.SetPosition(rc.l - Font_GetTextWidth(buf) + 0xf0, rc.t + 0x16);
+#else
         fp = s.a < g_nfonts_00742E60 ? g_fonts_00742E60 + s.a : g_fonts_00742E60;
         s.b = rc.l - fp->GetTextWidth(buf) + 0xf0;
         s.c = rc.t + 0x16;
+#endif
         s.DrawText_5C5C00(buf, -1);
         if (f30 > 0) {
+#ifdef U9_JP
+            s.SetPosition(rc.l + 0xd7, rc.t + 0x16);
+#else
             s.b = rc.l + 0xd7;
             s.c = rc.t + 0x16;
+#endif
             s.DrawText_5C5C00(g_s2_00742E60, -1);
         }
         if (f30 < f34) {
+#ifdef U9_JP
+            s.SetPosition(rc.l + 0xf7, rc.t + 0x16);
+#else
             s.b = rc.l + 0xf7;
             s.c = rc.t + 0x16;
+#endif
             s.DrawText_5C5C00(g_s3_00742E60, -1);
         }
     }

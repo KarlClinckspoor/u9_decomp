@@ -70,6 +70,11 @@ void RandolasConversationProcess::Run_6BF100()
         RunTriggerOfNpc((g_98F31C + 0x15c18), 2);
         m218 = 0;
         StartStep(); return;
+#ifdef U9_JP
+    case 10:             // also runs his trigger (step 4) before the fight
+        m218 = 4;
+        StartStep(); return;
+#endif
     case 15:
         QueueLine(GetNpcText((g_98F31C + 0x15c18), (int)s_7F6CB0, -1, 0), 5, 0, 0, 1, b_74D76C);
         QueueLine(GetNpcText((g_98F31C + 0x15c18), (int)s_7F6C4C, -1, 0), 32, 0, 0, 1, b_74D76C);
@@ -84,11 +89,13 @@ void RandolasConversationProcess::Run_6BF100()
         SetFight((g_98F31C + 0x15c18), g_98F31C);
         m218 = 0;
         StartStep(); return;
+#ifndef U9_JP
     case 10:
         SetFlag(0x2e4);
         SetFight((g_98F31C + 0x15c18), g_98F31C);
         m218 = 0;
         StartStep(); return;
+#endif
     default:
         m218 = 0;
         StartStep(); return;

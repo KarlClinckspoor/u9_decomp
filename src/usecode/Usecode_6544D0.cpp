@@ -112,7 +112,13 @@ void Use_D4e::Usecode_UseSextant()
         return;
     }
     Coord_D4e *c = Sextant_CreateFromPoint(p);
+#ifdef U9_JP          // Shift-JIS as numbers: "north/south latitude %d degrees %d minutes, east/west longitude ..."
+    const char *ns = c->m8 == 'N' ? "\226k\210\334" : "\223\354\210\334";
+    const char *ew = c->m14 == 'E' ? "\223\214\214o" : "\220\274\214o";
+    sprintf(m1c, "%s%d\223x%d\225\252, %s%d\223x%d\225\252", ns, c->m0, c->m4, ew, c->mc, c->m10);
+#else
     sprintf(m1c, s_degfmt_D4e, c->m0, c->m4, c->m8, c->mc, c->m10, c->m14);
+#endif
     Subtitle_ShowReplacing(g_Recs_D4e[s4.v].id, s_sextant_D4e, m1c, 2, 1);
 }
 // 654890 Usecode_ClockAppear: Appear handler of the clock: starts the process that moves hands and pendulum.

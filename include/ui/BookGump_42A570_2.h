@@ -83,6 +83,9 @@ public:
     E60_O5s *items[100];
     int f1b4, f1b8, f1bc;
 };
+#ifdef U9_JP          // one fixed font: the width no longer depends on the number of the font
+int __fastcall Font_GetTextWidth(const char *);
+#endif
 struct Font_O5s { int GetTextWidth(const char *); char _p[12]; };
 extern Font_O5s *g_fonts_O5s;
 extern int g_nfonts_O5s;
@@ -90,7 +93,11 @@ struct S_O5s {
     int a, b, c, d;
     S_O5s(int x, int y, int z) { a = x; b = y; c = z; d = 0; }
     ~S_O5s();
+#ifdef U9_JP
+    int width(const char *s) { return Font_GetTextWidth(s); }
+#else
     int width(const char *s) { return (a < g_nfonts_O5s ? g_fonts_O5s + a : g_fonts_O5s)->GetTextWidth(s); }
+#endif
 };
 struct List_O5s { void PushFront(BC8_O5s *); };
 struct Txt_O5s { char *p0; char _p[0xa8]; ~Txt_O5s(); char *GetText(); };

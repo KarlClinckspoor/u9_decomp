@@ -3,6 +3,13 @@
 typedef int zq0; typedef int zq1; typedef int zq2; typedef int zq3; typedef int zq4;
 #endif
 #include "ui/BookGump_428970.h"
+#ifdef U9_JP          // one fixed font
+#define WIDTH_O8f(x) Font_GetTextWidth(x)
+#define CTR_O8f(x) 0x80 - Font_GetTextWidth(x) / 2
+#else
+#define WIDTH_O8f(x) st.width(x)
+#define CTR_O8f(x) st.ctr(x)
+#endif
 // 428970 BookGump::BuildOptionsPages: Three pages of settings: view distances, conversation and performance, volumes.
 void Win_O5c::BuildOptionsPages() {
     f13c = 3;
@@ -13,7 +20,7 @@ void Win_O5c::BuildOptionsPages() {
     Txt_O5c *o; char *x;
     o = MiscText_Get(0x45, s_a38_O8f);
     x = o->GetText();
-    l168.PushFront(new D18_O5c(this, 0, st.ctr(x), 0x6e, x, 0xc));
+    l168.PushFront(new D18_O5c(this, 0, CTR_O8f(x), 0x6e, x, 0xc));
     kill_O5c(o);
     o = MiscText_Get(0x46, s_a4c_O8f);
     x = o->GetText();
@@ -25,15 +32,17 @@ void Win_O5c::BuildOptionsPages() {
     delete o;
     o = MiscText_Get(0x48, s_a6c_O8f);
     x = o->GetText();
-    l168.PushFront(new D18_O5c(this, 0, st.ctr(x), 0x96, x, 0xc));
-#if U9_VER >= 118
+    l168.PushFront(new D18_O5c(this, 0, CTR_O8f(x), 0x96, x, 0xc));
+#ifdef U9_JP
+    kill_O5c(o);
+#elif U9_VER >= 118
     if (o) { o->~Txt_O5c(); operator delete(o); }
 #else
     delete o;
 #endif
     o = MiscText_Get(0x49, s_a74_O8f);
     x = o->GetText();
-    l168.PushFront(new D18_O5c(this, 0, 0xe1 - st.width(x), 0x96, x, 0xc));
+    l168.PushFront(new D18_O5c(this, 0, 0xe1 - WIDTH_O8f(x), 0x96, x, 0xc));
     delete o;
     o = MiscText_Get(0x4a, s_a78_O8f);
     x = o->GetText();
@@ -42,20 +51,24 @@ void Win_O5c::BuildOptionsPages() {
     o = MiscText_Get(0x4b, s_a94_O8f);
     x = o->GetText();
     l168.PushFront(new D18_O5c(this, 0, 0x1e, 0xd2, x, 0xc));
+#ifdef U9_JP
+    kill_O5c(o);
+#else
     if (o) { o->~Txt_O5c(); operator delete(o); }
+#endif
     o = MiscText_Get(0x4c, s_a9c_O8f);
     x = o->GetText();
-    l168.PushFront(new D18_O5c(this, 0, st.ctr(x), 0xd2, x, 0xc));
+    l168.PushFront(new D18_O5c(this, 0, CTR_O8f(x), 0xd2, x, 0xc));
     delete o;
     o = MiscText_Get(0x4d, s_aa4_O8f);
     x = o->GetText();
-    l168.PushFront(new D18_O5c(this, 0, 0xe1 - st.width(x), 0xd2, x, 0xc));
+    l168.PushFront(new D18_O5c(this, 0, 0xe1 - WIDTH_O8f(x), 0xd2, x, 0xc));
     delete o;
     o = MiscText_Get(0x55, s_aac_O8f);
     x = o->GetText();
     char *b = new char[strlen(x) + 3];
     sprintf(b, s_abc_O8f, x);
-    l168.PushFront(new D18_O5c(this, 1, st.ctr(b), 0x41, b, 0xc));
+    l168.PushFront(new D18_O5c(this, 1, CTR_O8f(b), 0x41, b, 0xc));
     operator delete(b);
     delete o;
     l168.PushFront(new DD0_O8f(this, 1, 0x28, 0x44, (int *)((char *)this + 0x150), 1));
@@ -80,15 +93,19 @@ void Win_O5c::BuildOptionsPages() {
     delete o;
     o = MiscText_Get(0x4e, s_afc_O8f);
     x = o->GetText();
-    l168.PushFront(new D18_O5c(this, 1, st.ctr(x), 0xc3, x, 0xc));
+    l168.PushFront(new D18_O5c(this, 1, CTR_O8f(x), 0xc3, x, 0xc));
+#ifdef U9_JP
+    delete o;
+#else
     kill_O5c(o);
+#endif
     o = MiscText_Get(0x4f, s_b14_O8f);
     x = o->GetText();
     l168.PushFront(new D18_O5c(this, 1, 0x1e, 0xd2, x, 0xc));
     kill_O5c(o);
     o = MiscText_Get(0x50, s_b1c_O8f);
     x = o->GetText();
-    l168.PushFront(new D18_O5c(this, 1, 0xe1 - st.width(x), 0xd2, x, 0xc));
+    l168.PushFront(new D18_O5c(this, 1, 0xe1 - WIDTH_O8f(x), 0xd2, x, 0xc));
     delete o;
     l168.PushFront(new DD0_O8f(this, 1, 0x28, 0xd2, (int *)((char *)this + 0x158), 1));
     l168.PushFront(new DD0_O8f(this, 1, 0x5a, 0xd2, (int *)((char *)this + 0x158), 2));
@@ -96,7 +113,7 @@ void Win_O5c::BuildOptionsPages() {
     l168.PushFront(new DD0_O8f(this, 1, 0xbe, 0xd2, (int *)((char *)this + 0x158), 4));
     o = MiscText_Get(0x51, s_b2c_O8f);
     x = o->GetText();
-    l168.PushFront(new D18_O5c(this, 2, st.ctr(x), 0x6e, x, 0xc));
+    l168.PushFront(new D18_O5c(this, 2, CTR_O8f(x), 0x6e, x, 0xc));
     kill_O5c(o);
     o = MiscText_Get(0x52, s_b3c_O8f);
     x = o->GetText();

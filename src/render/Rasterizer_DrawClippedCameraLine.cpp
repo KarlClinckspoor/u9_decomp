@@ -832,12 +832,21 @@ YD(zy1) YD(zy2) YD(zy3) YD(zy4) YD(zy5) YD(zy6) typedef int zy7;
 #undef SUM4
 #define SUM4 SUM_DBL2
 #endif
+#ifdef U9_JP            // 88 names, and 8 between the two points in the function
+typedef int zjp0,zjp1,zjp2,zjp3,zjp4,zjp5,zjp6,zjp7,zjp8,zjp9,zjp10,zjp11,zjp12,zjp13,zjp14,zjp15,zjp16,zjp17,zjp18,zjp19,zjp20,zjp21,zjp22,zjp23,zjp24,zjp25,zjp26,zjp27,zjp28,zjp29,zjp30,zjp31,zjp32,zjp33,zjp34,zjp35,zjp36,zjp37,zjp38,zjp39,zjp40,zjp41,zjp42,zjp43,zjp44,zjp45,zjp46,zjp47,zjp48,zjp49,zjp50,zjp51,zjp52,zjp53,zjp54,zjp55,zjp56,zjp57,zjp58,zjp59,zjp60,zjp61,zjp62,zjp63,zjp64,zjp65,zjp66,zjp67,zjp68,zjp69,zjp70,zjp71,zjp72,zjp73,zjp74,zjp75,zjp76,zjp77,zjp78,zjp79,zjp80,zjp81,zjp82,zjp83,zjp84,zjp85,zjp86,zjp87;
+#undef SUM1
+#define SUM1 SUM_DBL2
+#undef SUM2
+#define SUM2 SUM_DBL1
+#endif
 // 586F20 Rasterizer::DrawClippedCameraLine: Clips a camera line at the planes of the view, projects and draws it.
 void C_5864D0::DrawClippedCameraLine(V3_5864D0 *p1, V3_5864D0 *p2, int p3, int flags)
 {
     extern V3_5864D0 g_aea3c8;
 #if U9_VER == 107
     YD(zz1) YD(zz2) typedef int zz3, zz4;
+#elif defined(U9_JP)
+    typedef int zjm0,zjm1,zjm2,zjm3,zjm4,zjm5,zjm6,zjm7;
 #endif
     extern V3_5864D0 g_aea3d4;
     if (!(g_aea2a4 & 1)) { g_aea2a4 |= 1; atexit(DestroyGlobal_ClippedCameraLineStart_5878E0); }
@@ -949,6 +958,8 @@ void C_5864D0::DrawClippedCameraLine(V3_5864D0 *p1, V3_5864D0 *p2, int p3, int f
         float a = (float)(m_14->f[13] * g_aea3d4.y + m_14->f[14] * g_aea3d4.z);
 #if U9_VER == 107
         float b = (float)((double)(m_14->f[13] * g_aea3c8.y) + m_14->f[14] * g_aea3c8.z);
+#elif defined(U9_JP)
+        float b = (float)(m_14->f[13] * g_aea3c8.y + (double)(m_14->f[14] * g_aea3c8.z));
 #else
         float b = (float)(m_14->f[13] * g_aea3c8.y + m_14->f[14] * g_aea3c8.z);
 #endif

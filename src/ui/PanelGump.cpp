@@ -6,6 +6,9 @@ extern "C" int __cdecl vsprintf(char *, const char *, char *);
 struct S_5C58B0;
 void __cdecl Printf(S_5C58B0 *, const char *, ...);
 // 5CFAC0 PanelGump_PrintTitle: Prints a formatted text at the upper edge of a panel (512 bytes, no check).
+#ifdef U9_JP   // symbol-number padding
+typedef int zjp0,zjp1,zjp2,zjp3,zjp4,zjp5,zjp6,zjp7,zjp8,zjp9,zjp10,zjp11,zjp12,zjp13,zjp14,zjp15,zjp16,zjp17,zjp18,zjp19,zjp20,zjp21,zjp22,zjp23,zjp24,zjp25,zjp26,zjp27,zjp28,zjp29,zjp30,zjp31,zjp32,zjp33,zjp34,zjp35,zjp36,zjp37,zjp38,zjp39,zjp40,zjp41,zjp42,zjp43,zjp44,zjp45;
+#endif
 void __cdecl PanelGump_PrintTitle(PanelGump *p, int a, int b, char *fmt, ...) {
     char buf[0x200];
     M8c_00753950 *m = &p->m8c;

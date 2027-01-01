@@ -27,3 +27,5 @@ type	images/menu-cheats.jpg	71b75583f330	screenshot of the new build made for th
 type	images/menu-crash-fixes.jpg	5ab187e95ac0	screenshot of the new build made for the README, wanted by the owner; no file of the game
 type	images/menu-keys.jpg	e53bd72b6cc2	screenshot of the new build made for the README, wanted by the owner; no file of the game
 type	images/menu-settings.jpg	77c542ab0ddd	screenshot of the new build made for the README, wanted by the owner; no file of the game
+text	src/input/KeyParseName.cpp	ae15ac66421c	the same error message as before; the file changed for the Japanese version (looked at 2027-01-01)
+text	src/movie/MovieWindow_5848F0.cpp	8b1f7648e71e	the same error message as before; the file changed for the Japanese version (looked at 2027-01-01)

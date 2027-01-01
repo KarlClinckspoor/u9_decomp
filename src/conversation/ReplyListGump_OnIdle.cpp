@@ -3,10 +3,14 @@
 int ReplyListGump::OnIdle(Msg_007423C8 *m) {
     int d = m->f8 - f30;
     if (d >= 0) {
+#ifndef U9_JP
         d -= 8;
+#endif
         sel = -1;
         for (int i = 0; i < count; i++) {
-#if U9_VER >= 107
+#ifdef U9_JP          // the lines no longer overlap by 4
+            d += items[i].b - items[i].d;
+#elif U9_VER >= 107
             d += 4 + (items[i].b - items[i].d);
 #else
             d += items[i].b - items[i].d;

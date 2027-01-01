@@ -132,6 +132,11 @@ void Win_O5s::BuildBuyPage(int page) {
 #define LEAK_O5c(o)             // 1.07 never freed the texts of the first page of the spellbook
 struct Book_427E10 { void BuildRitualPages(); };
 #endif
+#ifdef U9_JP
+#define WIDTH_O5c(x) Font_GetTextWidth(x)
+#else
+#define WIDTH_O5c(x) st.width(x)
+#endif
 // 42A570 BookGump::GoToPage: Goes to a section and page and builds the elements of the section when it changes; page -1 is the last one.
 void Win_O5c::GoToPage(int page, int sub) {
     Txt_O5c *o;
@@ -148,7 +153,7 @@ void Win_O5c::GoToPage(int page, int sub) {
                 l168.PushFront(new E30_O5c(this, 0, Rc_O5c(20, 195, 140, 210), 5, 0));
                 o = MiscText_Get(17, s_b6c_O5c);
                 x = o->GetText();
-                l168.PushFront(new D18_O5c(this, 0, 0x50 - st.width(x) / 2, 0xd0, x, 0xb));
+                l168.PushFront(new D18_O5c(this, 0, 0x50 - WIDTH_O5c(x) / 2, 0xd0, x, 0xb));
 #if U9_VER >= 118
                 kill_O5c(o);
 #else
@@ -157,17 +162,17 @@ void Win_O5c::GoToPage(int page, int sub) {
                 l168.PushFront(new E30_O5c(this, 0, Rc_O5c(20, 225, 140, 240), 6, 0));
                 o = MiscText_Get(18, s_b74_O5c);
                 x = o->GetText();
-                l168.PushFront(new D18_O5c(this, 0, 0x50 - st.width(x) / 2, 0xef, x, 0xb));
+                l168.PushFront(new D18_O5c(this, 0, 0x50 - WIDTH_O5c(x) / 2, 0xef, x, 0xb));
                 kill_O5c(o);
                 l168.PushFront(new E10_O5c(this, 0, Rc_O5c(0x9b, 0xc3, 0xeb, 0xd2)));
                 o = MiscText_Get(19, s_b80_O5c);
                 x = o->GetText();
-                l168.PushFront(new D18_O5c(this, 0, 0xc3 - st.width(x) / 2, 0xd0, x, 0xb));
+                l168.PushFront(new D18_O5c(this, 0, 0xc3 - WIDTH_O5c(x) / 2, 0xd0, x, 0xb));
                 kill_O5c(o);
                 l168.PushFront(new E30_O5c(this, 0, Rc_O5c(155, 225, 235, 240), 7, 0));
                 o = MiscText_Get(20, s_b88_O5c);
                 x = o->GetText();
-                l168.PushFront(new D18_O5c(this, 0, 0xc3 - st.width(x) / 2, 0xef, x, 0xb));
+                l168.PushFront(new D18_O5c(this, 0, 0xc3 - WIDTH_O5c(x) / 2, 0xef, x, 0xb));
                 kill_O5c(o);
                 o = MiscText_Get(0x16, s_b90_O5c);
                 x = o->GetText();

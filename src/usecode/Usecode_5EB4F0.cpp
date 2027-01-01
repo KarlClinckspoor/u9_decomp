@@ -1256,9 +1256,17 @@ void Use_632270::Usecode_HitTarget()
             AssertValid();
             if (g_Recs[v].id->flags & 0x4000) {
                 AssertValid();
+#ifdef U9_JP
+                Obj_632270 *c;
+#endif
                 Obj_632270 *b = g_Recs[v].id;
                 m4.AssertValid();
+#ifdef U9_JP
+                c = g_Recs[m4.v].id;
+                if (b->GetLinkNumber() == c->GetLinkNumber())
+#else
                 if (b->GetLinkNumber() == g_Recs[m4.v].id->GetLinkNumber())
+#endif
                     return;
             }
             m4.AssertValid();

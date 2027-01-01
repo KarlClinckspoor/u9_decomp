@@ -1,4 +1,9 @@
 struct Npc_S1CP { char _p[0x14500]; };
+#ifdef U9_JP
+struct NumberedText_6203E0 {
+    int GetNpcTextByNumber(Npc_S1CP *, int, int, int);
+};
+#endif
 struct Base_S1CP {
     int WaitForParticipants();
     int FinishStep();

@@ -1,3 +1,6 @@
+#ifdef U9_JP   // symbol-number padding
+typedef int zjp0;
+#endif
 #include "magic/ManaRecoverRitual.h"
 #include "magic/SummonPyrosRitual_65D730.h"
 

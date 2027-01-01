@@ -2,7 +2,12 @@
 // 41B100 TextBlockGump::Layout: Computes the rectangle of the visible lines.
 void TextBlockGump::Layout() {
     m.MeasureLines(&f2c, &(**m.d)[e], &(**m.d)[f]);
+#ifdef U9_JP          // a margin of 4 above and below
+    f30 += 4;
+    f38 += 8;
+#else
     f38 += 2;
+#endif
 }
 // 41B0C0 TextBlockGump::Draw: Prints the visible lines.
 void TextBlockGump::Draw_41B0C0(int, int b, int c) {

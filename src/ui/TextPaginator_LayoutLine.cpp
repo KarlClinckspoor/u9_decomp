@@ -69,24 +69,39 @@ typedef int zp107_0; typedef int zp107_1; typedef int zp107_2; typedef int zp107
 #endif
 void Lx_5C62C0::LayoutLine() {
     Rt_5C62C0 r;
+#ifndef U9_JP
     int *px = &x;
+#endif
     int *py = &y;
     r.y0 = r.y1 = y;
     ls->FitLine(&r, n1c, n20);
     int *pp = (int *)AddStep(0x11);
+#ifdef U9_JP
+    int *px = &x;
+#endif
     x = r.x0;
     pp[0] = r.x0;
     pp[1] = r.y1;
     for (;;) {
         int c = (unsigned char)lines[line][col];
         if (c > 0x20 || c == 1) {
+#ifdef U9_JP                            // the height of a line is that of the letter A
+            if (*py - Font_GetAscent('A') < r.y0)
+#else
             int k = w;
-            if (*py - fnt_5C6090(k)->GetAscent() < r.y0) {
+            if (*py - fnt_5C6090(k)->GetAscent() < r.y0)
+#endif
+            {
+#ifdef U9_JP
+                *py = Font_GetAscent('A') + r.y0;
+                r.y1 = *py - Font_GetAscent('A') + Font_GetLineHeight('A');
+#else
                 *py = r.y0 + fnt_5C6090(k)->GetAscent();
                 Fnt_5C6090 *q = fnt_5C6090(k);
                 int e = fnt_5C6090(k)->GetAscent();
                 int d = *py;
                 r.y1 = q->full() - e + d;
+#endif
                 UndoToEvent(0x11);
                 if (!ls->FitLine(&r, n1c, n20)) {
                     if (++n20 < ls->CountColumns(n1c)) {
@@ -95,8 +110,12 @@ void Lx_5C62C0::LayoutLine() {
                         return;
                     }
                     AddStep(1);
+#ifdef U9_JP
+                    ls->GetColumnOrigin(&x, py, ++n1c, n20 = 0);
+#else
                     n1c++;
                     ls->GetColumnOrigin(&x, py, n1c, n20 = 0);
+#endif
                     return;
                 }
                 continue;
@@ -145,11 +164,18 @@ void Lx_5C62C0::LayoutLine() {
         }
         case 10: {
             AddStep(4);
+#ifdef U9_JP
+            if (*py - Font_GetAscent('A') < r.y0) {
+                *py = Font_GetAscent('A') + r.y0;
+                r.y1 = *py - Font_GetAscent('A') + Font_GetLineHeight('A');
+            }
+#else
             int k = w;
             if (*py - fnt_5C6090(k)->GetAscent() < r.y0) {
                 *py = r.y0 + fnt_5C6090(k)->GetAscent();
                 { int d = fnt_5C6090(k)->full() - fnt_5C6090(k)->GetAscent(); r.y1 = d + *py; }
             }
+#endif
             *py = r.y1;
             return;
         }

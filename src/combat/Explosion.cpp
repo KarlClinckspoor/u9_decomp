@@ -97,6 +97,9 @@ void __fastcall Explosion_Apply(int flags, P3i_6234E0 pos, float power)
     }
 }
 inline int bits_623D60(char lo, char hi) { if (hi < 0) return 0; return ((1 << lo) - 1) ^ ((2 << hi) - 1); }
+#ifdef U9_JP  // symbol-number padding
+typedef int zjp0,zjp1,zjp2,zjp3,zjp4,zjp5,zjp6,zjp7,zjp8,zjp9,zjp10,zjp11,zjp12,zjp13,zjp14,zjp15,zjp16,zjp17,zjp18,zjp19,zjp20,zjp21,zjp22,zjp23;
+#endif
 // 623D60 Usecode_BuildHandlerTable: At start-up builds the table of the event handlers of all item types and packs it so that types with equal handlers share memory; returns the block.
 int *__fastcall Usecode_BuildHandlerTable()
 {
@@ -176,7 +179,12 @@ int *__fastcall Usecode_BuildHandlerTable()
     int *buf = (int *)operator new(total * 4);
     int *out = buf;
     int *start;
+#ifdef U9_JP
+    int *last = 0;
+#define prev last
+#else
     prev = 0;
+#endif
 #if U9_VER >= 107 || U9_VER < 105
     for (unsigned h = 0; h < g_n_623cb0; h++)
 #else    // 1.05 counts with the variable of the loops above
@@ -199,5 +207,6 @@ int *__fastcall Usecode_BuildHandlerTable()
         g_Rows_623D60[order[h]].p = start - skip[mn[h]];
     }
 #undef h
+#undef prev
     return buf;
 }

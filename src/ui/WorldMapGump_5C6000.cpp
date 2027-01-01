@@ -65,6 +65,9 @@ typedef int zp107_0; typedef int zp107_1; typedef int zp107_2; typedef int zp107
 typedef int zq0; typedef int zq1; typedef int zq2; typedef int zq3; typedef int zq4; typedef int zq5; typedef int zq6; typedef int zq7; typedef int zq8;
 #endif
 // 5D0860 WorldMapGump::DrawPlaceName: Unused. Writes a text centered at a place of the world on the map.
+#ifdef U9_JP   // symbol-number padding
+typedef int zjp0,zjp1,zjp2,zjp3,zjp4,zjp5,zjp6,zjp7,zjp8;
+#endif
 void Map_5D0860_D3f::DrawPlaceName(int x, int y, const char *text)
 {
     Fn_5D0860_D3f *g = font_D3f(m9c.a);

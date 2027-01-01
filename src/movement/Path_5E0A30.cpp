@@ -5,8 +5,13 @@ unsigned __fastcall Surface_PackColor(unsigned char r, unsigned char g, unsigned
     int rs = f->rs, bs = f->bs;
     int t;
     if (rs < bs) t = (bs == 11); else t = (rs == 11);
+#ifdef U9_JP          // with 5 bits of green the top bit is set
+    if (t) return ((g >> 2) << f->gs) | ((r >> 3) << rs) | ((b >> 3) << bs);
+    return 0x8000 | ((g >> 3) << f->gs) | ((r >> 3) << rs) | ((b >> 3) << bs);
+#else
     unsigned gg = t ? (g >> 2) : (g >> 3);
     return (gg << f->gs) | ((unsigned)(r >> 3) << rs) | ((b >> 3) << bs);
+#endif
 }
 // 5E0A30 Path_FindInDirs: Looks for a file in a list of directories separated by semicolons. Unused.
 char *__fastcall Path_FindInDirs(char *name, char *path)

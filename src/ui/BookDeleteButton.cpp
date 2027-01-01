@@ -13,10 +13,14 @@ void BookDeleteButton::vf010()
     Obj615c00 *o = MiscText_Get(0xfe, g_strDelete);
     strcpy(g_txt_839050, o->GetText());
     delete o;
+#ifdef U9_JP
+    s.SetPosition(0x80 - Font_GetTextWidth(g_txt_839050) / 2, rc.t + 0xd);
+#else
     Font_00742D50 *fp = s.a < g_nfonts_00742E60 ? g_fonts_00742E60 + s.a : g_fonts_00742E60;
     int w = fp->GetTextWidth(g_txt_839050);
     s.b = 0x80 - w / 2;
     s.c = rc.t + 0xd;
+#endif
     s.DrawText_5C5C00(g_txt_839050, -1);
 }
 

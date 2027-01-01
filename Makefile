@@ -10,7 +10,7 @@ export U9_VER := $(if $(filter gog,$(V)),119,$(V))
 help:            ## this list
 	@grep -E '^[a-z]+: .*##' $(MAKEFILE_LIST) | sed -E 's/:.*##/\t/' | expand -t 14
 
-build:           ## compile changed files with VC5 (Wine), link, compare every function; V=103 105 107 118 119 gog chooses the version
+build:           ## compile changed files with VC5 (Wine), link, compare every function; V=103 105 107 118 118jp 119 gog chooses the version
 	$(PY) tools/build.py -j $(JOBS)
 ifeq ($(V),gog)
 	mkdir -p build/gog

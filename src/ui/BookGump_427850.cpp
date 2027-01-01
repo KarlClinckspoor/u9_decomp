@@ -10,7 +10,9 @@ void Win_427850::BuildSpellPages() {
     int *p = &g_tab_427850[1];
     int *t = tab;
     do {
-#if U9_VER >= 119 || (U9_VER >= 105 && U9_VER < 118)
+#ifdef U9_JP
+        Obj615c00_427850 *o3, *o2, *o1;     // VC5 adds up in the order of the declarations
+#elif U9_VER >= 119 || (U9_VER >= 105 && U9_VER < 118)
         Obj615c00_427850 *o1, *o2, *o3;
 #else
         Obj615c00_427850 *o3, *o1, *o2;     // VC5 adds up in the order of the declarations
@@ -66,7 +68,11 @@ inline void sdup_427850(char **dst, const char *s) {
 // 4281F0 BookGump::BuildReagentPages: Pages with the eight reagents and their description.
 void Win_427850::BuildReagentPages() {
     R_427850 r[3];
+#ifdef U9_JP
+    r[0].l = 0x50; r[0].t = 0x32; r[0].r = 0xe1; r[0].b = 0xff; r[0].c0 = 0; r[0].c1 = 0xff; r[0].c2 = 1;     // a narrower column for the text
+#else
     r[0].l = 0x50; r[0].t = 0x23; r[0].r = 0xf5; r[0].b = 0xff; r[0].c0 = 0; r[0].c1 = 0xff; r[0].c2 = 1;
+#endif
     r[1].l = 0xd2; r[1].t = 0x23; r[1].r = 0xf5; r[1].b = 0x32; r[1].c0 = 0; r[1].c1 = 0xff; r[1].c2 = 6;
     r[2].l = 0xd2; r[2].t = 0xe1; r[2].r = 0xf5; r[2].b = 0xff; r[2].c0 = 0; r[2].c1 = 0xff; r[2].c2 = 0xa;
     pp.Init(r, 3);

@@ -4,9 +4,14 @@
 // 41B3D0 ReplyListGump::Layout: Computes the rectangle of each reply and of the whole list and marks the reply under the mouse.
 void Cls_O17a_41B3D0::Layout()
 {
+#ifdef U9_JP          // a margin of 6 above and below; the lines no longer overlap by 4
+    int w = 0;
+    box.clear(6);
+#else
     int i = 0;
     int w = 0;
     box.clear();
+#endif
     if (f88) {
         Rc_O17a_41B3D0 r;
         font.a = f84;
@@ -20,17 +25,29 @@ void Cls_O17a_41B3D0::Layout()
         box.b += f8c[n].b - f8c[n].t;
         if (box.r < f8c[n].r) box.r = f8c[n].r;
     }
+#ifdef U9_JP
+    box.b += 6;
+#else
     box.b += 6 - f90 * 4;
+#endif
     f94 = -1;
     Pt_O17a_41B3D0 pt;
     if (GetCursorPos(&pt)) {
         int y = pt.y - box.t;
         if (y >= 0) {
             int cnt = f90;
+#ifdef U9_JP
+            int i;
+#else
             y -= 8;
+#endif
             f94 = -1;
             for (i = 0; i < cnt; i++) {
+#ifdef U9_JP
+                y += f8c[i].t - f8c[i].b;
+#else
                 y += 4 + f8c[i].t - f8c[i].b;
+#endif
                 if (y < 0) { f94 = i; return; }
             }
         }
@@ -59,6 +76,10 @@ void ReplyListGump::Draw_41B510(int, int x, int y) {
             m.DrawLines(m.line(i), m.line(i + 1));
         }
         Item_007423C8 *it = &items[i];
+#ifdef U9_JP
+        y += it->d - it->b;
+#else
         y += it->d - it->b - 4;
+#endif
     }
 }

@@ -5,6 +5,7 @@
 #define ZQ6(a) typedef int zq##a##0; typedef int zq##a##1; typedef int zq##a##2; typedef int zq##a##3; typedef int zq##a##4; typedef int zq##a##5;
 ZQ6(a) ZQ6(b) ZQ6(c)
 #endif
+#ifndef U9_JP           // the Japanese one is in TextLayout_jp.cpp
 // 5C5E50 TextLayout::MeasureText: Returns the rectangle of a one-line text relative to its base line.
 void Lx_5C62C0::MeasureText(Rc_5C62C0 *r, const char *s, int end) {
     r->c = 0;
@@ -40,3 +41,4 @@ r->c += f->adv(*s); s++;
         }
     }
 }
+#endif

@@ -34,7 +34,11 @@ unsigned short __fastcall Key_ParseName_4D3C30(char *s)
     if (found) {
         result |= g_keys_788E00[j].key; if (g_keys_788E00[j].f) result |= 0x800; return (unsigned short)result;
     }
+#ifdef U9_JP          // Shift-JIS as numbers: "There is a problem in the keymap file." ... " cannot be used"
+    strcpy(msg, "\203L\201[\203}\203b\203v\203t\203@\203C\203\213\202\311\226\342\221\350\202\252\202\240\202\350\202\334\202\267\201B\012"); strcat(msg, s); strcat(msg, " \202\315\216g\202\246\202\334\202\271\202\361");
+#else
     strcpy(msg, "There is an error in your keymap file.  "); strcat(msg, s); strcat(msg, " is not a recognized key.");
+#endif
     MessageBoxA(0, msg, 0, 0x40);
     return 0;
 }

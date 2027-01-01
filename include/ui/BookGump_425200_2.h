@@ -82,6 +82,9 @@ public:
     E60_O1k *items[100];
     int f1b4, f1b8, f1bc;
 };
+#ifdef U9_JP          // one fixed font: the width no longer depends on the number of the font
+int __fastcall Font_GetTextWidth(const char *);
+#endif
 struct Font_O1k { int GetTextWidth(const char *); char _p[12]; };
 extern Font_O1k *g_fonts_O1k;
 extern int g_nfonts_O1k;
@@ -89,7 +92,11 @@ struct S_O1k {
     int a, b, c, d;
     S_O1k(int x, int y, int z) { a = x; b = y; c = z; d = 0; }
     ~S_O1k();
+#ifdef U9_JP
+    int width(const char *s) { return Font_GetTextWidth(s); }
+#else
     int width(const char *s) { return (a < g_nfonts_O1k ? g_fonts_O1k + a : g_fonts_O1k)->GetTextWidth(s); }
+#endif
 };
 struct List_O1k { void PushFront(BC8_O1k *); };
 struct Txt_O1k { char *p0; char _p[0xa8]; ~Txt_O1k(); char *GetText(); };

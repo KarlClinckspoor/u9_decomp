@@ -33,7 +33,11 @@ void Cls_425480::BuildVitalsPage() {
         sprintf(g_txt_425480 + strlen(g_txt_425480), s_784608_425480, tx, g_p_425480->f3a);
         if (o) delete o;
     }
+#ifdef U9_JP
+    strcat(g_txt_425480, "\t\t---\n");       // the Japanese font has no line of three special letters
+#else
     strcat(g_txt_425480, "\t\t\xbc\xbd\xbe\n");
+#endif
     {
         Obj615c00 *o = MiscText_Get(0x112, s_784618_425480);
         char *tx = o->GetText();

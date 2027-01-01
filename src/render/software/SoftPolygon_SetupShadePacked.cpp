@@ -53,6 +53,9 @@ typedef int zq144, zq145, zq146, zq147, zq148, zq149, zq150, zq151, zq152, zq153
 typedef int zq155, zq156, zq157, zq158, zq159, zq160, zq161, zq162;
 #endif
 // 5A3BC0 SoftPolygon::SetupShadePacked: Computes start and steps of depth and brightness (mean of the three colors), packed into one word.
+#ifdef U9_JP   // symbol-number padding
+typedef int zjp0,zjp1,zjp2,zjp3,zjp4,zjp5,zjp6,zjp7,zjp8,zjp9,zjp10,zjp11,zjp12,zjp13,zjp14,zjp15,zjp16,zjp17,zjp18,zjp19,zjp20,zjp21,zjp22,zjp23;
+#endif
 void E_5A3980::SetupShadePacked(float *p, V6_5A3980 *v2, V6_5A3980 *v3, V6_5A3980 *v4) {
     Gs_5A3BC0 v;
 #if U9_VER >= 107

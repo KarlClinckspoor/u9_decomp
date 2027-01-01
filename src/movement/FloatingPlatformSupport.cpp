@@ -1,5 +1,8 @@
 /* Pk_S9b: fun_004e9d80, fun_004e9f90, fun_004ea040, fun_00622fa0, fun_00628f80, fun_00629000, fun_006290a0, fun_00629260, fun_00629420, fun_00629600, fun_00629850 (S9b_sonnet) */
 /* FloatingPlatformSupport: fun_004e9f90, fun_004ea040, fun_00628f80, fun_00629000, fun_006290a0, fun_00629260, fun_00629420, fun_00629600 (Z16f_sonnet) */
+#ifdef U9_JP   // symbol-number padding
+typedef int zjp0,zjp1,zjp2,zjp3,zjp4,zjp5,zjp6,zjp7,zjp8,zjp9,zjp10,zjp11,zjp12;
+#endif
 #include "movement/FloatingPlatformSupport.h"
 extern "C" int abs(int);
 #pragma intrinsic(abs)

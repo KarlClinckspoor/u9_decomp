@@ -1,4 +1,7 @@
 #pragma once
+#ifdef U9_JP
+#include "ui/FontJP.h"
+#endif
 struct Rt_5C62C0 { int x0, y0, x1, y1; char ov(const Rt_5C62C0 *); };
 struct Op_5C62C0 { int a, b, c, d; };
 extern Op_5C62C0 g_ops_5C62C0[];            // 0x7A1770, 16-byte records

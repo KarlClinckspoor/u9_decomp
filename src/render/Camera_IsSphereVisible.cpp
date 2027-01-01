@@ -14,6 +14,9 @@ typedef int zp0_is, zp1_is, zp2_is, zp3_is, zp4_is, zp5_is, zp6_is, zp7_is, zp8_
 #if U9_VER < 107    // padding: 4 more for 1.05
 typedef int zq0, zq1, zq2, zq3;
 #endif
+#ifdef U9_JP   // symbol-number padding
+typedef int zjp0,zjp1,zjp2,zjp3,zjp4,zjp5,zjp6,zjp7;
+#endif
 int Frus_5629C0::IsSphereVisible(V3_5629C0 *pos, float r) {
     if (!(g_guard_5629C0 & 1)) { g_guard_5629C0 |= 1; atexit(tcf_562b10_5629C0); }
     f44.TransformPointTo(pos, &g_v_5629C0);

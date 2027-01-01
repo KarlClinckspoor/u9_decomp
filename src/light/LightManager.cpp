@@ -1,3 +1,6 @@
+#ifdef U9_JP   // symbol-number padding
+typedef int zjp0,zjp1,zjp2;
+#endif
 #include "light/LightManager_748E08.h"
 #include "light/LightManager_4D6A00.h"
 

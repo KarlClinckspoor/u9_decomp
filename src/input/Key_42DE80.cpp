@@ -49,6 +49,9 @@ void Books_Close() {
 }
 
 // 42E560 Books_GetText: Returns a new copy of book text n (from 1): Unicode is converted, control words `p and `f are translated; a standard text if it is missing.
+#ifdef U9_JP          // letters of two bytes (Shift-JIS) are copied as they are
+int __fastcall Font_IsTwoBytes(unsigned);
+#endif
 char *__fastcall Books_GetText(int idx) {
     char *text = 0;
     Strm_42E520 *st = g_Strm_42E520;
@@ -72,7 +75,11 @@ char *__fastcall Books_GetText(int idx) {
                 unsigned short *w = (unsigned short *)operator new(len / 2 * 2);
                 memcpy(w, text + 2, len - 2);
                 w[len / 2 - 1] = 0;
+#ifdef U9_JP          // CP_OEMCP
+                WideCharToMultiByte(1, 0, w, -1, text, len, 0, 0);
+#else
                 WideCharToMultiByte(0, 0, w, -1, text, len, 0, 0);
+#endif
                 operator delete(w);
             }
         }
@@ -83,6 +90,13 @@ char *__fastcall Books_GetText(int idx) {
     }
     char *s = text, *d = text;
     while (*s) {
+#ifdef U9_JP
+        if (Font_IsTwoBytes((unsigned char)*s) && s[1]) {
+            *d++ = *s++;
+            *d++ = *s++;
+            continue;
+        }
+#endif
         if (*s == '\r') {
             if (s[1] == '\n')
                 s++;

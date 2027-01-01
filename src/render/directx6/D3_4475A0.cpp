@@ -1,3 +1,8 @@
+#ifdef U9_JP
+#define MB_PAGE 1       /* CP_OEMCP: the Japanese version converts from the code page of the console */
+#else
+#define MB_PAGE 0       /* CP_ACP */
+#endif
 #include "render/directx6/D3DUtil_441FE0.h"
 #include "render/directx6/D3DSelect.h"
 
@@ -17,7 +22,7 @@ inline void __fastcall DialogTemplate_AddText(Wp_D3e *w, const char *s)
 {
     int n = lstrlenA(s);
     unsigned short *d = w->p;
-    int k = MultiByteToWideChar(0, 0, s, n, d, n);
+    int k = MultiByteToWideChar(MB_PAGE, 0, s, n, d, n);
     d[k] = 0;
     w->p = (unsigned short *)((char *)w->p + k * 2 + 2);
 }
@@ -55,7 +60,7 @@ void *__fastcall D3DSelect_BuildDialogTemplate()
     *w.p = 0; w.p++;
     int n = lstrlenA(s978_D3e);                 // same text as put_D3e; written out it leaves the inline budget the original shows
     unsigned short *d = w.p;
-    int k = MultiByteToWideChar(0, 0, s978_D3e, n, d, n);
+    int k = MultiByteToWideChar(MB_PAGE, 0, s978_D3e, n, d, n);
     d[k] = 0;
     w.p += k + 1;
     *w.p = 8; w.p++;

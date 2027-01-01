@@ -1,5 +1,8 @@
 // vc5flags: /Oa
 /* Pk_O3b: fun_005c7230 (O3b_sonnet) */
+#ifdef U9_JP   // symbol-number padding
+typedef int zjp0;
+#endif
 #include "ui/TextPaginator_5C62C0.h"
 typedef int pd0;
 typedef int pd1;

@@ -69,6 +69,9 @@ typedef int zp12;
 typedef int zp13;
 typedef int zp14;
 typedef int zp15;
+#ifdef U9_JP   // symbol-number padding
+typedef int zjp0,zjp1,zjp2,zjp3,zjp4,zjp5,zjp6,zjp7,zjp8;
+#endif
 extern "C" char s_Undo_5C67D0[];
 // 5C67D0 TextPaginator::UndoStep: Takes the last layout step back.
 void Lx_5C62C0::UndoStep()

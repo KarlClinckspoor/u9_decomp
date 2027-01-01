@@ -556,6 +556,9 @@ char __fastcall Effect_StopByKey(int key, char flag)
     return r;
 }
 // ---- 50C2D0
+#ifdef U9_JP  // symbol-number padding
+typedef int zjp0,zjp1,zjp2,zjp3,zjp4,zjp5,zjp6,zjp7,zjp8,zjp9,zjp10,zjp11,zjp12,zjp13,zjp14,zjp15,zjp16,zjp17,zjp18,zjp19,zjp20,zjp21,zjp22,zjp23,zjp24,zjp25,zjp26,zjp27,zjp28,zjp29,zjp30,zjp31,zjp32,zjp33,zjp34,zjp35,zjp36,zjp37,zjp38,zjp39,zjp40,zjp41,zjp42,zjp43,zjp44,zjp45,zjp46,zjp47,zjp48,zjp49,zjp50,zjp51,zjp52,zjp53,zjp54,zjp55,zjp56,zjp57,zjp58,zjp59,zjp60,zjp61,zjp62,zjp63,zjp64,zjp65,zjp66,zjp67,zjp68,zjp69,zjp70,zjp71,zjp72,zjp73,zjp74,zjp75,zjp76,zjp77,zjp78,zjp79,zjp80,zjp81,zjp82,zjp83,zjp84,zjp85,zjp86,zjp87,zjp88,zjp89,zjp90,zjp91,zjp92,zjp93,zjp94,zjp95,zjp96,zjp97,zjp98,zjp99,zjp100,zjp101,zjp102,zjp103,zjp104,zjp105,zjp106,zjp107,zjp108,zjp109,zjp110,zjp111,zjp112,zjp113,zjp114,zjp115,zjp116,zjp117,zjp118,zjp119,zjp120,zjp121,zjp122,zjp123,zjp124,zjp125,zjp126,zjp127,zjp128,zjp129,zjp130,zjp131,zjp132,zjp133,zjp134,zjp135,zjp136,zjp137,zjp138,zjp139,zjp140,zjp141,zjp142,zjp143,zjp144,zjp145,zjp146,zjp147,zjp148,zjp149,zjp150,zjp151,zjp152,zjp153,zjp154,zjp155,zjp156,zjp157,zjp158,zjp159,zjp160,zjp161,zjp162,zjp163,zjp164,zjp165,zjp166,zjp167,zjp168,zjp169,zjp170,zjp171,zjp172,zjp173,zjp174,zjp175,zjp176,zjp177,zjp178,zjp179,zjp180,zjp181,zjp182,zjp183,zjp184,zjp185,zjp186,zjp187,zjp188,zjp189,zjp190,zjp191,zjp192,zjp193,zjp194,zjp195,zjp196,zjp197,zjp198,zjp199,zjp200,zjp201,zjp202,zjp203,zjp204,zjp205,zjp206,zjp207,zjp208,zjp209,zjp210,zjp211,zjp212,zjp213,zjp214,zjp215,zjp216,zjp217,zjp218,zjp219,zjp220,zjp221,zjp222,zjp223,zjp224,zjp225,zjp226,zjp227,zjp228,zjp229,zjp230,zjp231,zjp232,zjp233,zjp234,zjp235,zjp236,zjp237,zjp238,zjp239,zjp240,zjp241,zjp242,zjp243,zjp244,zjp245,zjp246,zjp247,zjp248,zjp249,zjp250,zjp251,zjp252,zjp253,zjp254,zjp255;
+#endif
 // 50C2D0 Effect_StopByObject: Ends all effects that hang on an object.
 char __stdcall Effect_StopByObject(ES_50C2D0 s)
 {

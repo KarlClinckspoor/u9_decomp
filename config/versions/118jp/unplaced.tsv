@@ -1,0 +1,22 @@
+# GENERATED: rows of 118 without a place in 118jp
+no reader	bss	k_s0	008130C4	58	?s_a_S1CP@@3PADA
+no reader	bss	k_s1	0081308C	52	?s_b_S1CP@@3PADA
+no reader	bss	k_s2	0081305C	46	?s_c_S1CP@@3PADA
+no reader	bss	k_s3	0081301C	62	?s_d_S1CP@@3PADA
+not found in 118jp	func	FUN_005c8390	005C9410	14	?Font_GetGlyph@@YIPAHPAUFh_5C7840@@H@Z
+no reader	bss	auto_007a19ec	007A2D3C	4	??_C@_0CN@HLPD@Invalid?5character?5encountered?5in@
+no reader	bss	D4e_lit_007a8a30	007A9D80	6	??_C@_05_D4e_clock@_007A8A30
+no reader	bss	D4e_lit_007a8a98	007A9DE8	4	??_C@_0F_D4e_inthemorning@_007A8A98
+no reader	bss	D4e_lit_007a8a9c	007A9DEC	4	??_C@_0F_D4e_inthemorning@_007A8A9C
+no reader	bss	D4e_lit_007a8aa0	007A9DF0	4	??_C@_0F_D4e_inthemorning@_007A8AA0
+no reader	bss	D4e_lit_007a8aa8	007A9DF8	4	??_C@_11_D4e_intheafternoon@_007A8AA8
+no reader	bss	D4e_lit_007a8aac	007A9DFC	4	??_C@_11_D4e_intheafternoon@_007A8AAC
+no reader	bss	D4e_lit_007a8ab0	007A9E00	4	??_C@_11_D4e_intheafternoon@_007A8AB0
+no reader	bss	D4e_lit_007a8ab4	007A9E04	2	??_C@_11_D4e_intheafternoon@_007A8AB4
+no reader	bss	D4e_lit_007a8abc	007A9E0C	4	??_C@_0F_D4e_intheevening@_007A8ABC
+no reader	bss	D4e_lit_007a8ac0	007A9E10	4	??_C@_0F_D4e_intheevening@_007A8AC0
+no reader	bss	D4e_lit_007a8ac4	007A9E14	4	??_C@_0F_D4e_intheevening@_007A8AC4
+no reader	bss	D4e_lit_007a8b00	007A9E50	6	??_C@_05_D4e_clock@_007A8B00
+no reader	bss	D4e_lit_007a8b18	007A9E68	6	??_C@_05_D4e_clock@_007A8B18
+no reader	bss	D4e_lit_007a8b34	007A9E84	2	??_C@_01_D4e_x@_007A8B34
+no reader	bss	D4e_lit_007a8b54	007A9EA4	6	??_C@_05_D4e_clock@_007A8B54

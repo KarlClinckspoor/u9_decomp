@@ -1,3 +1,6 @@
+#ifdef U9_JP   // symbol-number padding
+typedef int zjp0,zjp1;
+#endif
 #include "render/Camera_55EDA0.h"
 // 56 unused typedefs: operand order of 55F5B0 (from 39) and 560290 (55-57, period 8)
 #define T8(a) typedef int a##0; typedef int a##1; typedef int a##2; typedef int a##3; typedef int a##4; typedef int a##5; typedef int a##6; typedef int a##7;

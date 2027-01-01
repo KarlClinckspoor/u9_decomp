@@ -23,6 +23,9 @@ public:
     Rc_O5c rc;
     int f20;
 };
+#ifdef U9_JP          // one fixed font: the width no longer depends on the number of the font
+int __fastcall Font_GetTextWidth(const char *);
+#endif
 struct Font_O5c { int GetTextWidth(const char *); char _p[12]; };
 extern Font_O5c *g_fonts_O5c;
 extern int g_nfonts_O5c;
@@ -30,7 +33,11 @@ struct S_O5c {
     int a, b, c, d;
     S_O5c(int x, int y, int z) { a = x; b = y; c = z; d = 0; }
     ~S_O5c();
+#ifdef U9_JP
+    int ctr(const char *s) { return 0x80 - width(s) / 2; } int width(const char *s) { return Font_GetTextWidth(s); }
+#else
     int ctr(const char *s) { return 0x80 - width(s) / 2; } int width(const char *s) { return (a < g_nfonts_O5c ? g_fonts_O5c + a : g_fonts_O5c)->GetTextWidth(s); }
+#endif
 };
 struct List_O5c { void PushFront(BC8_O5c *); void DeleteAll(); };
 struct Txt_O5c { char *p0; char _p[0xa8]; ~Txt_O5c(); char *GetText(); };

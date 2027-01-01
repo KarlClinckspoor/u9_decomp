@@ -1,4 +1,7 @@
 #pragma once
+#ifdef U9_JP
+#include "ui/FontJP.h"
+#endif
 // O11a: text layout scanner of 0x5C6B10 (same object as Lx_5C62C0 in Area_5C62C0.h: never include both)
 struct Gq_f { unsigned info; };
 struct Tq_f { int off, pad; };

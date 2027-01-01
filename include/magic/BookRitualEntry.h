@@ -11,6 +11,9 @@ struct S_00742D90 {
     ~S_00742D90();
     void DrawText_5C5C00(const char *, int);
 };
+#ifdef U9_JP          // one fixed font: the width no longer depends on the number of the font
+int __fastcall Font_GetTextWidth(const char *);
+#endif
 struct Font_00742D90 { int GetTextWidth(const char *); char _p[12]; };
 struct Obj615c00 {
     char *p0;

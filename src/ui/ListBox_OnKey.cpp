@@ -1,5 +1,8 @@
 // symbol-number padding (operand order)
 typedef int zy0,zy1,zy2,zy3,zy4,zy5,zy6;
+#ifdef U9_JP   // symbol-number padding
+typedef int zjp0,zjp1,zjp2,zjp3,zjp4,zjp5,zjp6;
+#endif
 #include "ui/ListBox_753D60.h"
 typedef int zp0;
 typedef int zp1;

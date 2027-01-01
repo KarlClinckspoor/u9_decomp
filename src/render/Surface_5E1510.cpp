@@ -29,6 +29,53 @@ void Surface_754348::BuildColorTable()
 #if U9_VER < 118    // padding: the loop left out above took symbols that Fill needs for its operand order
 typedef int zps1; typedef int zps2;
 #endif
+#ifdef U9_JP
+struct PixFmt_5E1340;
+typedef int zpj1;              // padding: one symbol more, for the operand order in Surface_PackShade
+extern u8 *g_pcol5D;              // 0x7A4648: numbers of the colors of the interface
+// jp 5E3780 Surface_PackShade: The 16-bit color of text for a color number and a brightness of 1 to 4 quarters.
+// Only red, yellow, black, blue and dark blue are known; every other number gives white.
+u16 __fastcall Surface_PackShade(u16 c, PixFmt_5E1340 *f, int brightness)
+{
+    u8 r, g, b;
+    if (c == g_pcol5D[6]) { r = 0xe0; g = 0x20; b = 0x20; }
+    else if (c == g_pcol5D[9]) { r = 0xf0; g = 0xf0; b = 8; }
+    else if (c == g_pcol5D[0]) { r = 8; g = 8; b = 8; }
+    else if (c == g_pcol5D[1]) { r = 8; g = 8; b = 0xf0; }
+    else if (c == 0xb7) { r = 8; g = 8; b = 0x40; }
+    else { r = 0xf0; g = 0xf0; b = 0xf0; }
+    switch (brightness) {
+    case 1: r >>= 2; g >>= 2; b >>= 2; break;
+    case 2: r >>= 1; g >>= 1; b >>= 1; break;
+    case 3: r = (r >> 1) + (r >> 2); g = (g >> 1) + (g >> 2); b = (b >> 1) + (b >> 2); break;
+    }
+    return Surface_PackColor(r, g, b, f);
+}
+// jp 5E36D0 Surface::SetPixelShaded: Writes one pixel; on 16-bit pictures with a brightness of 1 to 4 quarters.
+void Surface_754348::SetPixelShaded(int x, int y, int c, int brightness)
+{
+    int px = m04 + x;
+    if (px < 0 || px >= w) return;
+    int py = m08 + y;
+    if (py < 0 || py >= h) return;
+    switch (bytespp) {
+    case 3: {
+        unsigned char *p = pix + (py * w + px) * 3;
+        unsigned char *q = pal[(u16)c];
+        *p++ = q[0];
+        *p++ = q[1];
+        *p++ = q[2];
+        break; }
+    case 2: {
+        u16 *p = (u16 *)pix + (py * w + px);
+        *p = Surface_PackShade(c, (struct PixFmt_5E1340 *)this, brightness);
+        break; }
+    case 1:
+        pix[py * w + px] = c;
+        break;
+    }
+}
+#endif
 // 5E1670 Surface::SetPixel: Writes one pixel in the depth of the picture.
 void Surface_754348::SetPixel(int x, int y, int c)
 {
@@ -45,9 +92,14 @@ void Surface_754348::SetPixel(int x, int y, int c)
         *p++ = q[2];
         break; }
     case 2: {
+#ifdef U9_JP          // full brightness of the color of text, not the color from the palette
+        u16 *p = (u16 *)pix + (py * w + px);
+        *p = Surface_PackShade(c, (struct PixFmt_5E1340 *)this, 4);
+#else
         unsigned char *q = pal[(u16)c];
         u16 *p = (u16 *)pix + (py * w + px);
         *p = Surface_PackColor(q[0], q[1], q[2], (struct PixFmt_5E1340 *)this);
+#endif
         break; }
     case 1:
         pix[py * w + px] = c;

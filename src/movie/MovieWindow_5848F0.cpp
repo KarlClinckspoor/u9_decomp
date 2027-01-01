@@ -1,4 +1,9 @@
 // vc5flags: /Od /Ox /Gy
+#ifdef U9_JP
+#define MB_PAGE 1       /* CP_OEMCP: the Japanese version converts from the code page of the console */
+#else
+#define MB_PAGE 0       /* CP_ACP */
+#endif
 #include "movie/MovieWindow_5848F0.h"
 #include "math/Quat_583E30.h"
 
@@ -108,7 +113,7 @@ char Mov_583E30::PlayFile(int idx)
     if (path[strlen(path) - 1] != '\\')
         strcat(path, "\\");
     strcat(path, g_Names_583E30[idx]);
-    MultiByteToWideChar(0, 0, path, -1, wbuf, 0x104);
+    MultiByteToWideChar(MB_PAGE, 0, path, -1, wbuf, 0x104);
     if (CoCreateInstance(g_Clsid_583E30, 0, 1, g_Iid0_583E30, (void **)&m_90) >= 0) {
     hr = m_90->QI(g_Iid1_583E30, (void **)&m_94);
     if (hr < 0) {
@@ -176,7 +181,7 @@ void Mov_583E30::PlayFile(int idx)
     if (path[strlen(path) - 1] != '\\')
         strcat(path, "\\");
     strcat(path, g_Names_583E30[idx]);
-    MultiByteToWideChar(0, 0, path, -1, wbuf, 0x104);
+    MultiByteToWideChar(MB_PAGE, 0, path, -1, wbuf, 0x104);
     if (CoCreateInstance(g_Clsid_583E30, 0, 1, g_Iid0_583E30, (void **)&m_90) >= 0) {
         m_90->QI(g_Iid1_583E30, (void **)&m_94);
         m_90->QI(g_Iid2_583E30, (void **)&m_98);

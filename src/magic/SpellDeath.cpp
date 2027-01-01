@@ -1,3 +1,6 @@
+#ifdef U9_JP   // symbol-number padding
+typedef int zjp0,zjp1,zjp2,zjp3;
+#endif
 #include "magic/SpellDeath.h"
 #include "sound/SoundEnvironmentFile.h"
 

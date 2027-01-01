@@ -65,6 +65,12 @@ V3x AI_Mage::GetShortestVector(V3x &a, const V3x &b)
 // 4DCEA0 AI_Mage::AI_Mage: Constructor: six empty spell lists, no running spell.
 AI_Mage::AI_Mage(int a) : AI_Humanoid(a)
 {
+#ifdef U9_JP          // a fault of all other versions corrected: these twelve fields were never set (UR-202)
+    for (int i = 0; i < 6; i++) {
+        m_284[i] = 0;
+        m_29c[i] = 0;
+    }
+#endif
     m_2b8 = 0;
     m_2b4 = 0;
 #if U9_VER >= 105

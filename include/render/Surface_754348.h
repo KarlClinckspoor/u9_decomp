@@ -32,6 +32,10 @@ public:
 #endif
     virtual void PlotPixel(int, int, int);                  // 0x34
     virtual void SetPixel(int x, int y, int c);            // 0x38 put pixel
+#ifdef U9_JP    // two more, for the soft edges of the letters: brightness 1 to 4 quarters (the later places move by 8)
+    virtual void PlotPixelShaded(int x, int y, int c, int brightness);   // 0x3C
+    virtual void SetPixelShaded(int x, int y, int c, int brightness);    // 0x40
+#endif
     virtual short GetPixel(int x, int y);                  // 0x3C get pixel
     virtual void vf040();
     virtual void vf044();

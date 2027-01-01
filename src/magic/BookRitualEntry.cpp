@@ -10,8 +10,12 @@ void BookRitualEntry::vf010()
     Obj615c00 *o = MiscText_Get(f24 + 0xd, g_sA_00742D90[f24]);
     strcpy(g_buf_00742D90, o->GetText());
     delete o;
+#ifdef U9_JP
+    int w = Font_GetTextWidth(g_buf_00742D90) / 2;
+#else
     Font_00742D90 *fp = s.a < g_nfonts_00742D90 ? g_fonts_00742D90 + s.a : g_fonts_00742D90;
     int w = fp->GetTextWidth(g_buf_00742D90) / 2;
+#endif
     if (w <= 0x32) {
         s.b = 200 - w;
         s.c = 0x50;

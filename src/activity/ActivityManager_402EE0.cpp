@@ -8,6 +8,7 @@ typedef int zz80, zz81, zz82, zz83, zz84, zz85, zz86, zz87, zz88, zz89, zz90, zz
 typedef int zz96, zz97, zz98, zz99, zz100, zz101, zz102, zz103, zz104, zz105, zz106, zz107, zz108, zz109, zz110, zz111;
 typedef int zz112, zz113, zz114, zz115, zz116, zz117, zz118, zz119, zz120, zz121, zz122, zz123, zz124, zz125, zz126, zz127;
 #endif
+#ifndef U9_JP
 typedef int zq0;
 typedef int zq1;
 typedef int zq2;
@@ -65224,6 +65225,7 @@ typedef int zq65212;
 typedef int zq65213;
 typedef int zq65214;
 typedef int zq65215;
+#endif
 #include "activity/ActivityManager_402EE0.h"
 // 402EE0 ActivityManager::ActivityManager: Constructor; opens static/activity.flx (creates an empty one with 0x160 records) and loads all schedules.
 ActivityFlx_402EE0::ActivityFlx_402EE0() {

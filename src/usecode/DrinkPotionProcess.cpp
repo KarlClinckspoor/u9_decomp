@@ -1,3 +1,6 @@
+#ifdef U9_JP   // symbol-number padding
+typedef int zjp0;
+#endif
 #include "usecode/Usecode_628500.h"
 #include "usecode/DrinkPotionProcess_62C4A0.h"
 #include "usecode/DrinkPotionProcess_62CF70.h"

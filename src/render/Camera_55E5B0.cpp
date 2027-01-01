@@ -20,6 +20,9 @@ typedef int zq0, zq1, zq2, zq3;
 #if U9_VER < 105    // padding: 4 more for 1.03
 typedef int zr0, zr1, zr2, zr3;
 #endif
+#ifdef U9_JP   // symbol-number padding
+typedef int zjp0,zjp1,zjp2,zjp3,zjp4,zjp5,zjp6,zjp7,zjp8,zjp9,zjp10,zjp11;
+#endif
 char C_55DCF0::IsModelOutside(Pl_55DCF0 *p) {
     if (!(g_sf_55DCF0 & 1)) {
         g_sf_55DCF0 |= 1;
