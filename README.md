@@ -13,7 +13,7 @@
 | System | State |
 |---|---|
 | Linux | tested. Needs the 32-bit SDL2 and OpenGL, no Wine |
-| Windows | **beta**: tested in Wine only, nobody has tried it on real Windows yet |
+| Windows | **beta**: tested in Wine, and briefly on real Windows (Windows 11, GeForce GTX 970, the version from GOG) |
 
 The patch takes the `u9.exe` that GOG sells or the one of the unofficial patch 1.19f, unchanged. The official versions up to 1.18f are encrypted; owners of the CD install 1.19f first. Your `u9.exe` is not changed.
 

@@ -5,7 +5,7 @@ The game's files and `u9.exe` stay as they are. Only the Avatar has a musket.
 
 ## Install
 1. Copy this folder to `mods/flintlock` in the folder of the game (so that `mods/flintlock/flintlock/range.txt` exists).
-2. Start the game as in [../../README.md](../../README.md): with `u9linux` on Linux, with our `glide2x.dll` and the Glide renderer on Windows (tested in Wine only).
+2. Start the game as in [../../README.md](../../README.md): with `u9linux` on Linux, with our `glide2x.dll` and the Glide renderer on Windows (the mod was tested in Wine only).
 
 ## Play
 | | |

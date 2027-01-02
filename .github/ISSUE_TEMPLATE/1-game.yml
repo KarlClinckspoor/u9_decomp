@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         **Please do not attach files of the game** (`u9.exe`, `u9_clang.exe`, anything from `static`, `runtime`, `sound` or `music`). Saved games and screenshots are welcome.
-        The Windows version is a beta. It was tested in Wine only, so reports from real Windows help a lot, also "it works".
+        The Windows version is a beta. It was tested only briefly on real Windows, so reports help a lot, also "it works".
   - type: textarea
     id: what
     attributes:

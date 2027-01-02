@@ -9,7 +9,7 @@ A new build of the game's program from the decompiled source, with a menu for co
 
 These packages contain no file of the game. The patch holds only what differs.
 
-**The Windows version is a beta: it was tested in Wine only, nobody has tried it on real Windows yet.** The Linux version was tested on Linux. Reports are welcome, also "it works": https://github.com/KarlClinckspoor/u9_decomp/issues. Keep a copy of your saved games.
+**The Windows version is a beta.** It was tested in Wine, and briefly on real Windows (Windows 11, GeForce GTX 970, the version from GOG): it installs, starts and plays there, but nobody has played it for hours yet. The Linux version was tested on Linux. Reports are welcome, also "it works": https://github.com/KarlClinckspoor/u9_decomp/issues. Keep a copy of your saved games.
 
 ## Linux
 
@@ -20,12 +20,12 @@ Needed: the 32-bit versions of SDL2 and OpenGL (Debian, Ubuntu: `sudo dpkg --add
 
 `./u9linux u9.exe` runs the original program.
 
-## Windows (beta, tested in Wine only)
+## Windows (beta)
 
 1. In the folder of the game, keep the old `glide2x.dll` under another name.
 2. Unpack into that folder.
 3. Start `u9patch.exe`. It writes `u9_clang.exe` beside your `u9.exe`, which stays as it is. If you would rather read a program before you run it: `python u9patch.py` does the same.
-4. In `Options.ini`, set `Game Rasterizer=3`.
+4. In `Options.ini`, set `Game Rasterizer=3`. Without this the game runs, but there is no menu on Ctrl+F11.
 5. Start `u9_clang.exe`.
 
 The programs are not signed, so Windows may warn about them. Compare the checksums in `SHA256SUMS`.
@@ -53,7 +53,7 @@ We saw the first three faults only in situations we set up by hand. We do not kn
 
 * The game has only 4:3 and 5:4 screen sizes. A wide screen shows black bars at the sides.
 * If you close the window while a summoned demon is present, the game crashes, as the original does. Nothing is lost.
-* We have not tested real Windows, an installation from the CD, or U9GL together with this build.
+* We have not tested an installation from the CD, or U9GL together with this build.
 
 ## Remove it
 

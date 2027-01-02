@@ -5,7 +5,7 @@ The game's files and `u9.exe` stay as they are.
 
 ## Install
 1. Copy this folder to `mods/football` in the folder of the game (so that `mods/football/football/pitch.txt` exists).
-2. Start the game as in [../../README.md](../../README.md): on Linux `./u9linux u9.exe`, on Windows with our `glide2x.dll` and the Glide renderer (tested in Wine only).
+2. Start the game as in [../../README.md](../../README.md): on Linux `./u9linux u9.exe`, on Windows with our `glide2x.dll` and the Glide renderer (the mod was tested in Wine only).
 
 ## Play
 | | |
